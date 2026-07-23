@@ -582,27 +582,21 @@
   </p>
 </div>
 
-<!-- ====== 底部大二维码区 ====== -->
-<div class="bottom-qr" onclick="showSaveDialog()">
+<!-- ====== 底部微信二维码区（直接展示，长按即可保存） ====== -->
+<div class="bottom-qr">
   <h3>关于校区任何问题，随时问我！</h3>
   <p>扫码加我，拉你进2026级新生交流群</p>
-  <div class="qr-img-wrap">
-    <img loading="lazy" src="wechat-qr.jpg" alt="个人微信二维码" style="width:100%;border-radius:12px">
+  <div style="max-width:260px;margin:0.5rem auto">
+    <img src="wechat-qr.jpg" alt="个人微信二维码" style="width:100%;border-radius:14px;display:block">
   </div>
-  <p style="font-size:0.82rem;opacity:0.8">点击二维码保存 → 微信扫一扫添加</p>
+  <p style="font-size:0.95rem;color:#fef3c7;font-weight:600;margin-top:0.25rem">
+    👆 长按此图片 → 保存到手机 → 微信扫一扫
+  </p>
 </div>
 
-<!-- ====== 浮动按钮 ====== -->
-<div class="float-top" onclick="showSaveDialog()">
+<!-- ====== 浮动按钮（点击提示去底部长按） ====== -->
+<div class="float-top" onclick="alert('👆 滑到页面底部，长按二维码图片即可保存到手机')">
   <span class="dot"></span> 加我微信，领取新生礼包
-</div>
-
-<!-- ====== 浮动侧边栏二维码 ====== -->
-<div class="float-qr" onclick="showSaveDialog()">
-  <div class="qr-img">
-    <img loading="lazy" src="wechat-qr.jpg" alt="个人微信二维码" style="width:100%;border-radius:8px">
-  </div>
-  <div class="qr-label">扫码加我<br>在线答疑</div>
 </div>
 
 <!-- ====== 建筑图片弹窗 ====== -->
@@ -634,10 +628,12 @@
   <div class="welcome-dialog">
     <div class="wl-icon">🎉</div>
     <h3>欢迎新同学！</h3>
-    <p>扫码加学长微信，获取独家生存地图！</p>
-    <div class="wl-qr">
-      <img loading="lazy" src="wechat-qr.jpg" alt="个人微信二维码" style="width:100%;border-radius:12px">
+    <div style="width:160px;height:160px;border-radius:14px;overflow:hidden;margin:0.5rem auto;background:#e5e7eb">
+      <img src="wechat-qr.jpg" alt="个人微信二维码" style="width:100%;height:100%;display:block">
     </div>
+    <p style="font-size:0.85rem;color:#6b7280;margin-bottom:0.75rem">
+      👆 长按二维码 → 保存到手机 → 微信扫一扫添加
+    </p>
     <button class="wl-btn" onclick="closeWelcome()">我知道了</button>
   </div>
 </div>
@@ -682,13 +678,6 @@ document.querySelectorAll('.acc-item').forEach(function(item){
 });
 
 /* ==========================================================
-   3. 保存二维码 — 直接打开图片页面（原生保存）
-   ========================================================== */
-function showSaveDialog(){
-  window.open('wechat-qr.jpg', '_blank');
-}
-
-/* ==========================================================
    4. Welcome Popup (只出现一次)
    ========================================================== */
 (function(){
@@ -705,13 +694,7 @@ function closeWelcome(){
 }
 
 /* ==========================================================
-   5. Floating QR: save dialog
-   ========================================================== */
-document.querySelector('.float-qr').addEventListener('click', showSaveDialog);
-document.querySelector('.bottom-qr').addEventListener('click', showSaveDialog);
-
-/* ==========================================================
-   6. Image Gallery (通用图片弹窗, 建筑+小吃街共用)
+   5. Image Gallery (通用图片弹窗, 建筑+小吃街共用)
    ========================================================== */
 var galleryImages = [];  // 当前显示的图片列表
 var galleryIdx = 0;      // 当前索引
