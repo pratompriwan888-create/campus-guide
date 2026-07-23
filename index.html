@@ -234,6 +234,29 @@
   }
   .wl-btn:active{opacity:0.8}
 
+  /* ===== Save QR Dialog ===== */
+  .save-qr-overlay{
+    display:none;position:fixed;top:0;left:0;right:0;bottom:0;
+    background:rgba(0,0,0,0.55);z-index:350;
+    justify-content:center;align-items:center;padding:1rem
+  }
+  .save-qr-overlay.show{display:flex}
+  .save-qr-dialog{
+    background:#fff;border-radius:18px;padding:1.5rem;
+    max-width:300px;width:100%;text-align:center;animation:bounceIn 0.3s ease
+  }
+  .save-qr-dialog .sq-icon{font-size:2.5rem;margin-bottom:0.3rem}
+  .save-qr-dialog h3{font-size:1.1rem;color:#1f2937;margin-bottom:0.3rem}
+  .save-qr-dialog p{font-size:0.88rem;color:#6b7280;margin-bottom:1rem}
+  .save-qr-btns{display:flex;gap:0.75rem;justify-content:center}
+  .save-qr-btn{
+    flex:1;padding:0.7rem 0;border-radius:12px;font-size:0.95rem;font-weight:600;
+    border:none;cursor:pointer;touch-action:manipulation;transition:opacity 0.15s
+  }
+  .save-qr-btn:active{opacity:0.75}
+  .save-qr-btn.yes{background:#1a73e8;color:#fff}
+  .save-qr-btn.no{background:#f3f4f6;color:#374151}
+
   /* ===== Utilities ===== */
   .snack-btn{
     display:flex;align-items:center;background:#fef3c7;border:2px solid #fbbf24;
@@ -583,7 +606,7 @@
 </div>
 
 <!-- ====== 底部大二维码区 ====== -->
-<div class="bottom-qr" onclick="showQRPopup()">
+<div class="bottom-qr" onclick="showSaveDialog()">
   <h3>关于校区任何问题，随时问我！</h3>
   <p>扫码加我，拉你进2026级新生交流群</p>
   <div class="qr-img-wrap">
@@ -593,12 +616,12 @@
 </div>
 
 <!-- ====== 浮动按钮 ====== -->
-<div class="float-top" onclick="showQRPopup()">
+<div class="float-top" onclick="showSaveDialog()">
   <span class="dot"></span> 加我微信，领取新生礼包
 </div>
 
 <!-- ====== 浮动侧边栏二维码 ====== -->
-<div class="float-qr" onclick="showQRPopup()">
+<div class="float-qr" onclick="showSaveDialog()">
   <div class="qr-img">
     <img src="wechat-qr.jpg" alt="个人微信二维码" style="width:100%;border-radius:8px">
   </div>
@@ -623,6 +646,19 @@
       </div>
       <div class="img-dots" id="imgDots"></div>
       <p class="img-hint">📷 点击左右箭头浏览多张照片</p>
+    </div>
+  </div>
+</div>
+
+<!-- ====== 保存二维码确认弹窗 ====== -->
+<div class="save-qr-overlay" id="saveQrOverlay">
+  <div class="save-qr-dialog">
+    <div class="sq-icon">📱</div>
+    <h3>保存二维码图片</h3>
+    <p>是否保存该二维码到设备？<br>保存后用微信扫一扫即可添加</p>
+    <div class="save-qr-btns">
+      <button class="save-qr-btn no" id="saveQrCancel">取消</button>
+      <button class="save-qr-btn yes" id="saveQrConfirm">保存</button>
     </div>
   </div>
 </div>
@@ -680,11 +716,24 @@ document.querySelectorAll('.acc-item').forEach(function(item){
 });
 
 /* ==========================================================
-   3. QR Popup
+   3. QR Save Dialog
    ========================================================== */
-function showQRPopup(){
-  alert('请先保存二维码，再用微信扫一扫添加');
+function showSaveDialog(){
+  document.getElementById('saveQrOverlay').classList.add('show');
 }
+document.getElementById('saveQrCancel').addEventListener('click', function(){
+  document.getElementById('saveQrOverlay').classList.remove('show');
+});
+document.getElementById('saveQrConfirm').addEventListener('click', function(){
+  document.getElementById('saveQrOverlay').classList.remove('show');
+  // 触发下载
+  var a = document.createElement('a');
+  a.href = 'wechat-qr.jpg';
+  a.download = '微信二维码.jpg';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+});
 
 /* ==========================================================
    4. Welcome Popup (只出现一次)
@@ -703,10 +752,10 @@ function closeWelcome(){
 }
 
 /* ==========================================================
-   5. Floating QR: tap to expand hint
+   5. Floating QR: save dialog
    ========================================================== */
-document.querySelector('.float-qr').addEventListener('click', showQRPopup);
-document.querySelector('.bottom-qr').addEventListener('click', showQRPopup);
+document.querySelector('.float-qr').addEventListener('click', showSaveDialog);
+document.querySelector('.bottom-qr').addEventListener('click', showSaveDialog);
 
 /* ==========================================================
    6. Image Gallery (通用图片弹窗, 建筑+小吃街共用)
