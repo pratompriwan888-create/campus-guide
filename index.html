@@ -234,28 +234,16 @@
   }
   .wl-btn:active{opacity:0.8}
 
-  /* ===== Save QR Dialog ===== */
-  .save-qr-overlay{
+  /* ===== Full-screen QR Overlay ===== */
+  .qr-fullscreen{
     display:none;position:fixed;top:0;left:0;right:0;bottom:0;
-    background:rgba(0,0,0,0.55);z-index:350;
-    justify-content:center;align-items:center;padding:1rem
+    background:rgba(0,0,0,0.85);z-index:350;
+    flex-direction:column;align-items:center;justify-content:center;padding:2rem
   }
-  .save-qr-overlay.show{display:flex}
-  .save-qr-dialog{
-    background:#fff;border-radius:18px;padding:1.5rem;
-    max-width:300px;width:100%;text-align:center;animation:bounceIn 0.3s ease
-  }
-  .save-qr-dialog .sq-icon{font-size:2.5rem;margin-bottom:0.3rem}
-  .save-qr-dialog h3{font-size:1.1rem;color:#1f2937;margin-bottom:0.3rem}
-  .save-qr-dialog p{font-size:0.88rem;color:#6b7280;margin-bottom:1rem}
-  .save-qr-btns{display:flex;gap:0.75rem;justify-content:center}
-  .save-qr-btn{
-    flex:1;padding:0.7rem 0;border-radius:12px;font-size:0.95rem;font-weight:600;
-    border:none;cursor:pointer;touch-action:manipulation;transition:opacity 0.15s
-  }
-  .save-qr-btn:active{opacity:0.75}
-  .save-qr-btn.yes{background:#1a73e8;color:#fff}
-  .save-qr-btn.no{background:#f3f4f6;color:#374151}
+  .qr-fullscreen.show{display:flex}
+  .qr-fullscreen .qr-fs-img{max-width:85vw;max-height:65vh;border-radius:16px;border:4px solid #fff}
+  .qr-fullscreen .qr-fs-text{color:#fff;font-size:0.95rem;margin-top:1rem;text-align:center;line-height:1.6}
+  .qr-fullscreen .qr-fs-close{color:#fff;font-size:1rem;margin-top:1.5rem;padding:0.5rem 2rem;border:2px solid rgba(255,255,255,0.5);border-radius:24px;cursor:pointer;background:transparent}
 
   /* ===== Utilities ===== */
   .snack-btn{
@@ -295,7 +283,7 @@
     <a class="map-link" href="#" onclick="event.preventDefault();alert('请在手机端打开：百度地图搜索「河南师范大学平原湖校区」')">📍 百度地图</a>
   </div>
   <div class="img-placeholder" style="margin-top:0.85rem">
-    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'%3E%3Crect fill='%234285f4' width='400' height='200'/%3E%3Ctext x='200' y='90' text-anchor='middle' fill='white' font-size='18' font-weight='bold'%3E🏫 校区鸟瞰图%3C/text%3E%3Ctext x='200' y='120' text-anchor='middle' fill='white' font-size='13' opacity='0.8'%3E（占位图片，请替换为实拍照片）%3C/text%3E%3C/svg%3E" alt="校区鸟瞰图">
+    <img loading="lazy" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'%3E%3Crect fill='%234285f4' width='400' height='200'/%3E%3Ctext x='200' y='90' text-anchor='middle' fill='white' font-size='18' font-weight='bold'%3E🏫 校区鸟瞰图%3C/text%3E%3Ctext x='200' y='120' text-anchor='middle' fill='white' font-size='13' opacity='0.8'%3E（占位图片，请替换为实拍照片）%3C/text%3E%3C/svg%3E" alt="校区鸟瞰图">
   </div>
 </div>
 
@@ -380,7 +368,7 @@
 <div class="card">
   <h3>3.1 校区平面图</h3>
   <div class="img-placeholder">
-    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'%3E%3Crect fill='%237c3aed' width='400' height='200'/%3E%3Ctext x='200' y='90' text-anchor='middle' fill='white' font-size='18' font-weight='bold'%3E🗺 校区平面图%3C/text%3E%3Ctext x='200' y='120' text-anchor='middle' fill='white' font-size='13' opacity='0.8'%3E（占位图片，请替换为实际地图）%3C/text%3E%3C/svg%3E" alt="校区平面图">
+    <img loading="lazy" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='200'%3E%3Crect fill='%237c3aed' width='400' height='200'/%3E%3Ctext x='200' y='90' text-anchor='middle' fill='white' font-size='18' font-weight='bold'%3E🗺 校区平面图%3C/text%3E%3Ctext x='200' y='120' text-anchor='middle' fill='white' font-size='13' opacity='0.8'%3E（占位图片，请替换为实际地图）%3C/text%3E%3C/svg%3E" alt="校区平面图">
   </div>
 </div>
 
@@ -610,7 +598,7 @@
   <h3>关于校区任何问题，随时问我！</h3>
   <p>扫码加我，拉你进2026级新生交流群</p>
   <div class="qr-img-wrap">
-    <img src="wechat-qr.jpg" alt="个人微信二维码" style="width:100%;border-radius:12px">
+    <img loading="lazy" src="wechat-qr.jpg" alt="个人微信二维码" style="width:100%;border-radius:12px">
   </div>
   <p style="font-size:0.82rem;opacity:0.8">点击二维码保存 → 微信扫一扫添加</p>
 </div>
@@ -623,7 +611,7 @@
 <!-- ====== 浮动侧边栏二维码 ====== -->
 <div class="float-qr" onclick="showSaveDialog()">
   <div class="qr-img">
-    <img src="wechat-qr.jpg" alt="个人微信二维码" style="width:100%;border-radius:8px">
+    <img loading="lazy" src="wechat-qr.jpg" alt="个人微信二维码" style="width:100%;border-radius:8px">
   </div>
   <div class="qr-label">扫码加我<br>在线答疑</div>
 </div>
@@ -637,7 +625,7 @@
     </div>
     <div class="img-modal-body">
       <div class="img-wrap" id="imgModalWrap">
-        <img id="imgModalImg" src="" alt="建筑图片">
+        <img loading="lazy" id="imgModalImg" src="" alt="建筑图片">
       </div>
       <div class="img-nav" id="imgNav" style="display:none">
         <button class="img-nav-btn" id="imgPrevBtn">‹</button>
@@ -650,17 +638,11 @@
   </div>
 </div>
 
-<!-- ====== 保存二维码确认弹窗 ====== -->
-<div class="save-qr-overlay" id="saveQrOverlay">
-  <div class="save-qr-dialog">
-    <div class="sq-icon">📱</div>
-    <h3>保存二维码图片</h3>
-    <p>是否保存该二维码到设备？<br>保存后用微信扫一扫即可添加</p>
-    <div class="save-qr-btns">
-      <button class="save-qr-btn no" id="saveQrCancel">取消</button>
-      <button class="save-qr-btn yes" id="saveQrConfirm">保存</button>
-    </div>
-  </div>
+<!-- ====== 全屏二维码（长按保存） ====== -->
+<div class="qr-fullscreen" id="qrFullscreen">
+  <img loading="lazy" class="qr-fs-img" src="wechat-qr.jpg" alt="微信二维码">
+  <p class="qr-fs-text">👆 <strong>长按上方图片</strong> → 保存到手机<br>然后打开微信扫一扫添加</p>
+  <button class="qr-fs-close" id="qrFsClose">关闭</button>
 </div>
 
 <!-- ====== 欢迎弹窗 ====== -->
@@ -670,7 +652,7 @@
     <h3>欢迎新同学！</h3>
     <p>扫码加学长微信，获取独家生存地图！</p>
     <div class="wl-qr">
-      <img src="wechat-qr.jpg" alt="个人微信二维码" style="width:100%;border-radius:12px">
+      <img loading="lazy" src="wechat-qr.jpg" alt="个人微信二维码" style="width:100%;border-radius:12px">
     </div>
     <button class="wl-btn" onclick="closeWelcome()">我知道了</button>
   </div>
@@ -716,23 +698,16 @@ document.querySelectorAll('.acc-item').forEach(function(item){
 });
 
 /* ==========================================================
-   3. QR Save Dialog
+   3. QR Fullscreen (长按即可保存)
    ========================================================== */
 function showSaveDialog(){
-  document.getElementById('saveQrOverlay').classList.add('show');
+  document.getElementById('qrFullscreen').classList.add('show');
 }
-document.getElementById('saveQrCancel').addEventListener('click', function(){
-  document.getElementById('saveQrOverlay').classList.remove('show');
+document.getElementById('qrFsClose').addEventListener('click', function(){
+  document.getElementById('qrFullscreen').classList.remove('show');
 });
-document.getElementById('saveQrConfirm').addEventListener('click', function(){
-  document.getElementById('saveQrOverlay').classList.remove('show');
-  // 触发下载
-  var a = document.createElement('a');
-  a.href = 'wechat-qr.jpg';
-  a.download = '微信二维码.jpg';
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
+document.getElementById('qrFullscreen').addEventListener('click', function(e){
+  if (e.target === this) this.classList.remove('show');
 });
 
 /* ==========================================================
